@@ -61,7 +61,7 @@ def solve_2D(Nx,Ny,dx,dy,epsilon,kappa,gamma,rho,ux,uy,p,U,Gx,Gy,rho0, p0, pdrho
         else:
             Ay[i][i-(((Nx)**2)-(Nx))]=1*inv_dx2
 
-    Lap = [[Ax[i][j]+Ay[i][j] for j in range(0,(Nx)*(Ny))]for i in range(0,(Nx)*(Ny))]
+    Lap = np.kron(np.eye(Ny), Lap_2) + np.kron(Lap_2, np.eye(Nx))
 
     ##########--------------------------------------------------------------------#############
 
@@ -293,7 +293,7 @@ def solve_1D(Nx,dx,epsilon,kappa,gamma,rho,u,p,U,Gx,rho0, p0, pdrho0, T):
 
         A = [[Idty[i][j] - lam_diff*dx*dt*Lap_1[i][j] for j in range(0,Nx)]for i in range(0,Nx)]
         Inv_sub = np.linalg.inv(A)
-        interm = np.dot(Inv_sub,Lap_1)
+        interm = np.dot(Inv_sub,Lap_2)
         B = [[A[i][j] - ((dt/epsilon)**2)*pdrho0*interm[i][j] for j in range(0,Nx)]for i in range(0,Nx)]
         Inv_main = np.linalg.inv(B)
 

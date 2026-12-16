@@ -12,6 +12,8 @@ The code is structured for readability, reproducibility, and easy extension.
 - `test_problems.py` – problem definitions and initial conditions
 - `solvers.py` – numerical solvers
 - `run.py` – main entry point to run simulations
+- `barotropic_euler_1D.jl` – Julia: nonlinear scheme in 1D (energy and EOC studies)
+- `barotropic_euler_2D.jl` – Julia: 2D cylindrical explosion
 
 ---
 
@@ -20,6 +22,7 @@ The code is structured for readability, reproducibility, and easy extension.
 - Python 3.9+
 - NumPy
 - Matplotlib (optional, for plotting results)
+- Julia 1.9+ with CSV, DataFrames, HDF5, Plots and LaTeXStrings (only for the Julia code)
 
 ---
 
@@ -28,6 +31,19 @@ The code is structured for readability, reproducibility, and easy extension.
 ```bash
 python run.py
 ```
+---
+
+## Julia implementation
+
+The Julia code was used for the revised version of the paper. In addition to the linearised scheme, it implements the **nonlinear scheme**, where the implicit density equation with the full pressure $p(\rho)=\kappa\rho^\gamma$ is solved by Newton's method.
+
+```bash
+julia barotropic_euler_1D.jl
+julia barotropic_euler_2D.jl
+```
+
+`barotropic_euler_1D.jl` runs the standard periodic problem, colliding acoustic waves and the Riemann problem (energy runs and EOC studies), saving CSV files to `results_nonlinear/`. `barotropic_euler_2D.jl` runs the cylindrical explosion and saves energy data, HDF5 snapshots and figures.
+
 ---
 
 ## Citation
